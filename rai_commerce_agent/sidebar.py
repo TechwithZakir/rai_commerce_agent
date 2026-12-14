@@ -6,7 +6,7 @@ is for the platform team and is hidden from everyone else by the DocType's own p
 
 from __future__ import annotations
 
-from rai_commerce_agent.constants import PLATFORM_SETTINGS
+from rai_commerce_agent.constants import SETTINGS
 
 
 def _link(label: str, link_to: str, link_type: str, icon: str) -> dict:
@@ -29,6 +29,6 @@ def sales_agent_section() -> dict:
         "items": [
             _link("Orders and parcels", "commerce-orders", "Page", "truck"),
             _link("Products and stock", "commerce-products", "Page", "package"),
-            _link("Commerce settings", PLATFORM_SETTINGS, "DocType", "settings"),
+            _link("Commerce settings", SETTINGS, "DocType", "settings"),
         ],
     }

@@ -54,12 +54,41 @@ def upsert_snapshot(company: str, connection: str, order: OrderDTO) -> str:
     return insert_as_system(doc).name
 
 
+def _ensure_price_list(company: str) -> str | None:
+    """The shop's own selling price list, made on first sync so store prices have somewhere to go.
+
+    It belongs to this company only (owner field) and is saved in the company's Commerce Settings. Returns ``None``
+    when the settings row is missing, so nothing is written for a company that does not use Commerce."""
+    from rai_commerce_agent.constants import OWNER_FIELD
+
+    if not frappe.db.exists(TENANT_SETTINGS, company):
+        return None
+    name = f"{company} - Shop"
+    if not frappe.db.exists("Price List", name):
+        frappe.get_doc(
+            {
+                "doctype": "Price List",
+                "price_list_name": name,
+                "currency": frappe.db.get_value("Company", company, "default_currency") or "BDT",
+                "selling": 1,
+                "enabled": 1,
+                OWNER_FIELD: company,
+            }
+        ).insert(ignore_permissions=True)
+    elif frappe.db.get_value("Price List", name, OWNER_FIELD) != company:
+        return None
+    frappe.db.set_value(TENANT_SETTINGS, company, "selling_price_list", name)
+    return name
+
+
 def _import_products(company: str, products) -> int:
     from rai_commerce_agent.commerce import importer
 
     price_list = frappe.db.get_value(TENANT_SETTINGS, company, "selling_price_list")
     if not importer._price_list_is_ours(company, price_list):
-        return 0
+        price_list = _ensure_price_list(company)
+        if not price_list:
+            return 0
     done = 0
     for p in products:
         if p.price is None or not p.item_name:
