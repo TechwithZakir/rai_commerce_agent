@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import frappe
 
 from rai_commerce_agent.commerce import sync_log
@@ -113,7 +115,10 @@ def sync_store(company: str, connection: str, adapter=None) -> dict:
         adapter = adapter or factory.build(
             doc.platform, doc.base_url, doc.get_password("credentials", raise_exception=False) or ""
         )
-        since = doc.last_sync_at.isoformat() if doc.last_sync_at else None
+        # last_sync_at is the server's local time with no timezone, and the stores read a bare time as UTC (or their
+        # own zone), so a plain value can skip recent orders by the whole offset. Read a day back instead: rows are
+        # updated in place, so the overlap costs nothing and no timezone has to be guessed.
+        since = (doc.last_sync_at - timedelta(days=1)).isoformat() if doc.last_sync_at else None
         orders = adapter.pull_orders(since)
         products = adapter.pull_products(None)
         stock = adapter.pull_stock(None)
