@@ -5,7 +5,8 @@ Status: **for owner approval. No adapter code is written.** Read from official p
 Short result:
 - **Shopify, WooCommerce, BigCommerce:** documented well enough to build read-only product, stock and order pulls. Open questions below (Shopify key creation changed; WooCommerce tracking; BigCommerce webhook signature).
 - **RedX and Steadfast: official documentation read (section 4).** Both lack a full status list; Steadfast has no webhook. **Pathao: nothing official read; no adapter until you send its merchant API document.**
-- Model test button: uses our existing provider adapters (`docs/providers.md`); no new provider facts needed.
+- The model test button and the AI providers are retired in this app (merge, 2026-12-14); AI belongs to the Sales Agent.
+- Rule numbers below ("rule 12", "rule 10") are from the standalone `CLAUDE.md`; today the read-only scope is rule 11 and the no-guessing rule is rule 9.
 
 ## 1. Shopify (shopify.dev)
 
@@ -97,7 +98,7 @@ The only link you sent is a third-party package. The official merchant developer
 **Read 2026-12-07 (third-party, NOT official): GitHub `enuenan/pathao-courier`** (MIT, last commit 2026-01-21; its README points to `merchant.pathao.com/courier/developer-api` for credentials). From its source: base `https://api-hermes.pathao.com/` (no sandbox); token `POST aladdin/api/v1/issue-token` JSON `client_id`, `client_secret`, `username`, `password`, `grant_type=password`, response `access_token`, `refresh_token`, `expires_in`; refresh on the same path with `grant_type=refresh_token`; later calls use `Authorization: Bearer <token>`; order view `GET aladdin/api/v1/orders/{consignment_id}` returning `data.data` (field names not in the code). **Still not found:** the order's status field name and every status value, and any webhook (the package has none). Client id and secret come from the merchant's Pathao developer page; the merchant's account email and password are also required.
 
 ### 4.4 What I can build now
-Courier layer (base, `Commerce Courier Connection`, `Commerce Parcel`, normaliser, agent tools) with **RedX** and **Steadfast** adapters. Status words that the docs do not list stay unmapped and are shown as the courier's own text with `in_transit` never guessed: unknown words are kept raw and listed in open questions.
+Courier layer (built; base, `Commerce Courier Connection`, `Commerce Parcel`, normaliser, agent tools) with **RedX** and **Steadfast** adapters. Status words that the docs do not list stay unmapped and are shown as the courier's own text with `in_transit` never guessed: unknown words are kept raw and listed in open questions.
 
 ## 5. Parcel status vocabulary (rule 9, fixed)
 booked, picked_up, in_transit, out_for_delivery, delivered, failed_attempt, returned, cancelled. Mapping each courier's own words to these needs that courier's status list (section 4).

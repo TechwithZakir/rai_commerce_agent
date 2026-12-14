@@ -1,5 +1,7 @@
 # Platform contract (Prompt 0.1)
 
+> **History notice (2026-12-14):** written for the standalone product. Since the merge into the Sales Agent (`merge-with-sales-agent.md`), the following are **retired and kept only as history**: the `RAI` DocType prefix and `RAI Tenant Settings` (now `Commerce Settings` with only `selling_price_list` and `stock_buffer`; fields such as `autonomy_mode`, `kill_switch` and the daily AI budget are gone), the prepaid ledger and top-up flow (sections 3 and "Ledger decision", "Top-up flow"), the per-tenant WhatsApp sender and webhook and Meta app credentials, the LLM gateway, consent/opt-out and policy reuse (parts of section 5), the support access log proposal, and the roles `Commerce Agent Admin/Manager/User` and the `tenant_role_prefix` model (section "Role model"). The module now uses the Sales Agent roles `Reckon Sales Agent Admin/Manager/User` and has no roles of its own. Still valid: how tenants and Companies are created (section 1), plan limits (section 2), tenant isolation facts (sections 4 and 7), how a module registers (section 5b, seed handler is now `rai_commerce_agent.seed.run_commerce_seed`) and the server facts.
+
 Status: **draft for review**. Read-only inspection of source. No bench site was available, so nothing here was run; every claim is from reading code.
 
 ## 0. What was inspected
