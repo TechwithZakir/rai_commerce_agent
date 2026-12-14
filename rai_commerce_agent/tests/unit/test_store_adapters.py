@@ -165,6 +165,11 @@ def test_bigcommerce_no_content_means_no_orders_and_bad_hash_is_refused():
         BigCommerceAdapter("../evil", "t")
 
 
+def test_bigcommerce_accepts_the_admin_address_as_the_store_hash():
+    for pasted in ("store-abc123.mybigcommerce.com", "https://store-abc123.mybigcommerce.com/manage/dashboard"):
+        assert BigCommerceAdapter(pasted, "t").c.base.endswith("/stores/abc123")
+
+
 def test_bigcommerce_products_variants_and_stock():
     body = {
         "data": [

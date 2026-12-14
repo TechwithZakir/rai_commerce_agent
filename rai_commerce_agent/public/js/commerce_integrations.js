@@ -101,28 +101,29 @@
 		const say = (message, indicator = "green") => frappe.show_alert({ message, indicator });
 		const values = (scope) => { const out = {}; $p.find(`[data-${scope}]`).each((i, el) => { out[$(el).data(scope)] = el.value; }); return out; };
 		const done = (message) => { say(message); return hub.refresh(); };
-		$p.on("click", ".rc-copy", (ev) => frappe.utils.copy_to_clipboard($(ev.currentTarget).data("text")));
+		$p.off(".rcx"); // the panel element is reused: drop the handlers a previous tile bound
+		$p.on("click.rcx", ".rc-copy", (ev) => frappe.utils.copy_to_clipboard($(ev.currentTarget).data("text")));
 		if (!F) return;
-		$p.on("click", ".rc-save", () => {
+		$p.on("click.rcx", ".rc-save", () => {
 			const v = values("f");
 			(F.kind === "store"
 				? api("connections.connect_store", { platform: F.id, address: v.address, key: v.key || "", secret: v.secret })
 				: api("connections.connect_courier", { courier: F.id, api_key: v.api_key, secret_key: v.secret_key || "", environment: v.environment || "production", account_email: v.account_email || "", account_password: v.account_password || "" })
 			).then(() => done(__("Connected"))).catch(() => {});
 		});
-		$p.on("click", ".rc-test", () => api("connections.test_store", { platform: F.id }).then((r) => say(r.message, r.ok ? "green" : "orange")));
-		$p.on("click", ".rc-sync", () => {
+		$p.on("click.rcx", ".rc-test", () => api("connections.test_store", { platform: F.id }).then((r) => say(r.message, r.ok ? "green" : "orange")));
+		$p.on("click.rcx", ".rc-sync", () => {
 			say(__("Reading your store..."), "blue");
 			api("connections.sync_store_now", { platform: F.id }).then((r) => (r.ok ? done(__("{0} orders, {1} products read", [r.orders, r.products])) : say(r.error, "orange"))).catch(() => {});
 		});
-		$p.on("click", ".rc-unlink", () => frappe.confirm(__("Disconnect? The saved keys are removed. Orders already read stay."), () =>
+		$p.on("click.rcx", ".rc-unlink", () => frappe.confirm(__("Disconnect? The saved keys are removed. Orders already read stay."), () =>
 			api(F.kind === "store" ? "connections.disconnect_store" : "connections.disconnect_courier", F.kind === "store" ? { platform: F.id } : { courier: F.id }).then(() => done(__("Disconnected")))));
-		$p.on("click", ".rc-webhook", () => api("connections.create_redx_webhook").then((r) => {
+		$p.on("click.rcx", ".rc-webhook", () => api("connections.create_redx_webhook").then((r) => {
 			$p.find(".rc-webhook-box").html(`<p class="rd-muted">${__("Paste this address in the RedX developer page as your callback URL. It is shown only once.")}</p>
 				<input class="form-control input-sm" readonly value="${esc(r.url)}" onclick="this.select()">
 				<button class="btn btn-default btn-xs rc-copy" data-text="${esc(r.url)}" style="margin-top:6px">${__("Copy")}</button>`);
 		}).catch(() => {}));
-		$p.on("click", ".rc-follow", () => { const v = values("g"); api("connections.link_parcel", { courier: F.id, reference: v.reference, kind: v.kind || "tracking" }).then(() => done(__("Following this parcel"))).catch(() => {}); });
+		$p.on("click.rcx", ".rc-follow", () => { const v = values("g"); api("connections.link_parcel", { courier: F.id, reference: v.reference, kind: v.kind || "tracking" }).then(() => done(__("Following this parcel"))).catch(() => {}); });
 	}
 
 	frappe.rsa_integrations.register({ key: "commerce", categories: [["shop", __("Online shop")]], tiles: TILES, body, bind });

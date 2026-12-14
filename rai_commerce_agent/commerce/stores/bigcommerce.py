@@ -26,7 +26,9 @@ def _num(v):
 
 class BigCommerceAdapter(StoreAdapter):
     def __init__(self, store_hash: str, token: str, transport=None, sleep=None):
-        store_hash = (store_hash or "").strip().lower()
+        store_hash = (store_hash or "").strip().lower().removeprefix("https://").split("/")[0]
+        if store_hash.endswith(".mybigcommerce.com"):  # the admin address: store-<hash>.mybigcommerce.com
+            store_hash = store_hash.removesuffix(".mybigcommerce.com").removeprefix("store-")
         if not HASH.match(store_hash):
             raise StoreError("Enter the store hash (letters and digits from the API path).")
         if not token:
