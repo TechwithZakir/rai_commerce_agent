@@ -8,7 +8,8 @@ from rai_commerce_agent.commerce.stores.http import StoreError
 LIVE_PLATFORMS = (
     "woo",
     "bigcommerce",
-)  # Shopify waits for its key route and variant fields (open question 54)
+    "shopify",  # client-credentials route for an app made in the shop's own Dev Dashboard (tested on a dev store)
+)
 
 
 def shopify_version() -> str:
