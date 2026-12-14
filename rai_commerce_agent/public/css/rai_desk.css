@@ -1,6 +1,6 @@
 /* eCommerce Agent desk pages. Uses Reckon Aura variables when present, Frappe's otherwise (light and dark).
    The drawer is appended to <body>, so the variables are defined for it as well as for .rd. */
-.rd, .rd-drawer {
+.rd, .rd-drawer, .rd-it {
 	--rd-accent: var(--aura-accent, var(--primary, #2a78d6));
 	--rd-accent-text: var(--aura-accent-text, var(--rd-accent));
 	--rd-soft: var(--aura-accent-soft, color-mix(in srgb, var(--rd-accent) 10%, transparent));

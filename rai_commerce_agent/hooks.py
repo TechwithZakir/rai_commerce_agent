@@ -9,8 +9,8 @@ app_license = "Proprietary"
 
 app_logo_url = "/assets/rai_commerce_agent/images/commerce-ai.svg"
 
-app_include_css = ["/assets/rai_commerce_agent/css/rai_desk.css?v=20261214b"]
-app_include_js = ["/assets/rai_commerce_agent/js/rai_desk.js?v=20261214b"]
+app_include_css = ["/assets/rai_commerce_agent/css/rai_desk.css?v=20261214c"]
+app_include_js = ["/assets/rai_commerce_agent/js/rai_desk.js?v=20261214c"]
 
 # This app ships code and DocTypes only. Its screens live in the Sales Agent sidebar, in the "Commerce Agent" group.
 code_only_modules = {
