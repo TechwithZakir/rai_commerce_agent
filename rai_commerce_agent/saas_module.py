@@ -18,7 +18,9 @@ def get_module_definition() -> dict:
         "workspace": "app/sales-agent",
         "home_route": "/desk/sales-agent/sales-analytics",
         "admin_role": "Reckon Sales Agent Admin",
-        "roles": [],
+        # The pages are open to these two plain roles (page JSON). The platform made only the per-Company copies
+        # ("Commerce Agent User - <Company>") while this list was empty, so a client could not open the pages.
+        "roles": ["Commerce Agent Admin", "Commerce Agent User"],
         "seed_handler": "rai_commerce_agent.seed.run_commerce_seed",
         "subscription_features": [],
         "desk_pages": DESK_PAGES,
