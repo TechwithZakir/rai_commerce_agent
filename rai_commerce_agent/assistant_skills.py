@@ -42,6 +42,7 @@ except ImportError:  # pragma: no cover - stand-ins with the same shape, for tes
         sensitive: bool = False
         forced: tuple = ()
         arg_filters: tuple = ()
+        like_args: tuple = ()
         time_arg: tuple | None = None
         enum_filters: tuple = ()
         order_by: str = "modified desc"
@@ -63,6 +64,7 @@ class ParcelArgs(BaseModel):
 class ProductArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
     reference: str | None = Field(default=None, pattern=REFERENCE_PATTERN)  # an item code
+    name: str | None = Field(default=None, max_length=60, description="part of the product name the customer asked about")
 
 
 # Store statuses are free text written by the store, so "open" / "completed" use these lowercase groups.
@@ -123,7 +125,7 @@ def skills() -> list[DataSkill]:
         DataSkill(
             name="shop_products",
             title="Shop products",
-            description="Products this shop sells: name and item code.",
+            description="Products this shop sells: name and item code. Use the name argument to find one product.",
             doctype="Item",
             owner="company",
             owner_field="rd_company",
@@ -132,6 +134,7 @@ def skills() -> list[DataSkill]:
             args_model=ProductArgs,
             forced=(("disabled", "=", 0), ("rai_ai_sellable", "=", 1)),
             arg_filters=(("reference", "item_code"),),
+            like_args=(("name", "item_name"),),
             order_by="item_name asc",
             max_rows=5,
         ),
