@@ -1,8 +1,8 @@
 import frappe
 import pytest
 
-from rai_commerce_agent.tenancy import context
-from rai_commerce_agent.tenancy.context import (
+from rai_commerce_agent.commerce_agent_tenancy import context
+from rai_commerce_agent.commerce_agent_tenancy.context import (
     TenantNotSet,
     clear_tenant,
     enqueue_for_tenant,

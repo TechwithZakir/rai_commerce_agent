@@ -9,16 +9,16 @@ from __future__ import annotations
 import frappe
 from frappe import _
 
-from rai_commerce_agent.commerce import order_sync
-from rai_commerce_agent.commerce.stores import factory as store_factory
-from rai_commerce_agent.commerce.stores.http import StoreError
+from rai_commerce_agent.commerce_agent_fulfilment import tracking
+from rai_commerce_agent.commerce_agent_fulfilment.couriers import factory as courier_factory
+from rai_commerce_agent.commerce_agent_shop import order_sync
+from rai_commerce_agent.commerce_agent_shop.stores import factory as store_factory
+from rai_commerce_agent.commerce_agent_shop.stores.http import StoreError
 from rai_commerce_agent.constants import (
     COURIER_CONNECTION,
     PARCEL,
     STORE_CONNECTION,
 )
-from rai_commerce_agent.fulfilment import tracking
-from rai_commerce_agent.fulfilment.couriers import factory as courier_factory
 from rai_commerce_agent.platform_api import _guard
 
 MAX_FIELD = 500
@@ -173,7 +173,7 @@ def connect_courier(
 @frappe.whitelist(methods=["POST"])
 def create_redx_webhook() -> dict:
     """Make (or replace) this shop's RedX callback address. The address is shown once; only its hash is kept."""
-    from rai_commerce_agent.fulfilment import redx_webhook
+    from rai_commerce_agent.commerce_agent_fulfilment import redx_webhook
 
     company = _guard.admin()
     name = frappe.db.get_value(COURIER_CONNECTION, {"company": company, "courier": "redx"})

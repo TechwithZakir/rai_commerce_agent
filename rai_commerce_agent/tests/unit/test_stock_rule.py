@@ -1,4 +1,9 @@
-from rai_commerce_agent.commerce.catalog import IN_STOCK, NO_STOCK_RECORD, OUT_OF_STOCK, available_quantity
+from rai_commerce_agent.commerce_agent_shop.catalog import (
+    IN_STOCK,
+    NO_STOCK_RECORD,
+    OUT_OF_STOCK,
+    available_quantity,
+)
 
 
 def test_item_with_no_stock_record_is_unavailable():

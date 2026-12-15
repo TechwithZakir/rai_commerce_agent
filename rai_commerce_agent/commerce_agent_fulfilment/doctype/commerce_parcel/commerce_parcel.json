@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "order_snapshot",
+  "phone_tail",
+  "courier",
+  "reference",
+  "ref_kind",
+  "status",
+  "raw_status",
+  "last_event_text",
+  "last_event_at",
+  "checked_at",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_snapshot",
+   "fieldtype": "Link",
+   "label": "Order",
+   "options": "Commerce Order Snapshot",
+   "search_index": 1
+  },
+  {
+   "fieldname": "phone_tail",
+   "fieldtype": "Data",
+   "label": "Phone Tail",
+   "length": 10,
+   "search_index": 1,
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "courier",
+   "fieldtype": "Select",
+   "label": "Courier",
+   "options": "redx\nsteadfast",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ref_kind",
+   "fieldtype": "Select",
+   "label": "Reference Kind",
+   "options": "tracking\ncid\ninvoice",
+   "default": "tracking"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nbooked\npicked_up\nin_transit\nout_for_delivery\ndelivered\nfailed_attempt\nreturned\ncancelled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "raw_status",
+   "fieldtype": "Data",
+   "label": "Courier's Own Status"
+  },
+  {
+   "fieldname": "last_event_text",
+   "fieldtype": "Small Text",
+   "label": "Last Event"
+  },
+  {
+   "fieldname": "last_event_at",
+   "fieldtype": "Data",
+   "label": "Last Event At"
+  },
+  {
+   "fieldname": "checked_at",
+   "fieldtype": "Datetime",
+   "label": "Checked At"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Commerce Agent Fulfilment",
+ "name": "Commerce Parcel",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Reckon Vendor Superuser",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Reckon Sales Agent Admin",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Reckon Sales Agent User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "description": "One parcel of one shop, read from its courier. Never booked or changed from here."
+}

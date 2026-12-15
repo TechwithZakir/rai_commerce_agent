@@ -3,7 +3,7 @@
 - channels and platform_api (the SDD's api/) may call agents and commerce;
 - agents may call commerce and fulfilment only through tool functions (``agents/tools``);
 - nothing imports from platform_api, except www (the page entry points, same level as platform_api);
-- the lower layers (tenancy, commerce, fulfilment, billing) never import channels, agents or platform_api.
+- the lower layers (tenancy, shop, fulfilment, billing) never import channels, agents or platform_api.
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]  # .../rai_commerce_agent (the packag
 
 # layer -> layers it must not import
 FORBIDDEN = {
-    "tenancy": {"channels", "agents", "platform_api", "commerce", "fulfilment", "billing"},
-    "commerce": {"channels", "agents", "platform_api"},
-    "fulfilment": {"channels", "agents", "platform_api"},
+    "commerce_agent_tenancy": {"channels", "agents", "platform_api", "commerce_agent_shop", "commerce_agent_fulfilment", "billing"},
+    "commerce_agent_shop": {"channels", "agents", "platform_api"},
+    "commerce_agent_fulfilment": {"channels", "agents", "platform_api"},
     "billing": {"channels", "agents", "platform_api"},
     "agents": {"channels", "platform_api"},
     "channels": {"platform_api"},
@@ -27,7 +27,7 @@ FORBIDDEN = {
 NOBODY_IMPORTS = "platform_api"
 WEB_ENTRY_LAYERS = {"platform_api", "www", ""}  # "" = top-level modules such as integration_data.py
 # agents reach these layers only from agents/tools/.
-AGENT_TOOLS_ONLY = {"commerce", "fulfilment"}
+AGENT_TOOLS_ONLY = {"commerce_agent_shop", "commerce_agent_fulfilment"}
 
 
 def _imported_layers(source: str) -> set[str]:
@@ -75,25 +75,25 @@ def test_package_has_no_dependency_violations():
 
 
 def test_checker_flags_agents_importing_commerce_outside_tools():
-    assert violations("agents", (), "from rai_commerce_agent.commerce import orders")
+    assert violations("agents", (), "from rai_commerce_agent.commerce_agent_shop import orders")
 
 
 def test_checker_allows_agents_tools_importing_commerce():
-    assert not violations("agents", ("tools",), "from rai_commerce_agent.commerce import orders")
+    assert not violations("agents", ("tools",), "from rai_commerce_agent.commerce_agent_shop import orders")
 
 
 def test_checker_flags_anything_importing_api():
     assert violations("channels", (), "import rai_commerce_agent.platform_api.v1")
-    assert violations("commerce", (), "from rai_commerce_agent.platform_api import x")
+    assert violations("commerce_agent_shop", (), "from rai_commerce_agent.platform_api import x")
 
 
 def test_checker_flags_commerce_importing_agents():
-    assert violations("commerce", (), "from rai_commerce_agent.agents import runtime")
+    assert violations("commerce_agent_shop", (), "from rai_commerce_agent.agents import runtime")
 
 
 def test_checker_allows_channels_importing_agents_and_commerce():
     assert not violations(
         "channels",
         (),
-        "from rai_commerce_agent.agents import runtime\nfrom rai_commerce_agent.commerce import orders",
+        "from rai_commerce_agent.agents import runtime\nfrom rai_commerce_agent.commerce_agent_shop import orders",
     )

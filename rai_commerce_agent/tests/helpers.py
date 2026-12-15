@@ -2,7 +2,7 @@
 
 import frappe
 
-from rai_commerce_agent.tenancy.context import get_tenant
+from rai_commerce_agent.commerce_agent_tenancy.context import get_tenant
 
 
 @frappe.whitelist()

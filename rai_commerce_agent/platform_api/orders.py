@@ -6,10 +6,10 @@ from __future__ import annotations
 import frappe
 from frappe import _
 
-from rai_commerce_agent.commerce.phones import mask_phone
+from rai_commerce_agent.commerce_agent_fulfilment import tracking
+from rai_commerce_agent.commerce_agent_fulfilment.couriers.base import TERMINAL
+from rai_commerce_agent.commerce_agent_shop.phones import mask_phone
 from rai_commerce_agent.constants import ORDER_SNAPSHOT, PARCEL, STORE_CONNECTION
-from rai_commerce_agent.fulfilment import tracking
-from rai_commerce_agent.fulfilment.couriers.base import TERMINAL
 from rai_commerce_agent.platform_api import _guard
 from rai_commerce_agent.platform_api._util import _like, _page
 

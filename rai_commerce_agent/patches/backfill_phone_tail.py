@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import frappe
 
-from rai_commerce_agent.commerce.phones import digits_tail
+from rai_commerce_agent.commerce_agent_shop.phones import digits_tail
 
 
 def execute() -> None:

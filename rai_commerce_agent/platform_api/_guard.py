@@ -5,8 +5,8 @@ from __future__ import annotations
 import frappe
 from frappe import _
 
+from rai_commerce_agent.commerce_agent_tenancy.context import get_tenant
 from rai_commerce_agent.constants import ADMIN_ROLE, MANAGER_ROLE, SETTINGS, USER_ROLE
-from rai_commerce_agent.tenancy.context import get_tenant
 
 
 def company() -> str:

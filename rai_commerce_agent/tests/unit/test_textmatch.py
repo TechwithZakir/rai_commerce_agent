@@ -1,4 +1,4 @@
-from rai_commerce_agent.commerce.textmatch import normalise, score, split_aliases, tokens
+from rai_commerce_agent.commerce_agent_shop.textmatch import normalise, score, split_aliases, tokens
 
 
 def test_normalise_handles_case_digits_spaces_and_zero_width():
@@ -39,7 +39,7 @@ def test_tokens_split_on_punctuation():
 
 
 def test_mask_phone_keeps_only_the_last_three_digits():
-    from rai_commerce_agent.commerce.phones import mask_phone
+    from rai_commerce_agent.commerce_agent_shop.phones import mask_phone
 
     assert mask_phone("+880 1711-000111") == "***111"
     assert mask_phone("123") is None and mask_phone(None) is None and mask_phone("") is None

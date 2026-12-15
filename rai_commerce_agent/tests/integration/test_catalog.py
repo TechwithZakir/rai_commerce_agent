@@ -6,11 +6,11 @@ Run:  bench --site <site> run-tests --module rai_commerce_agent.tests.integratio
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from rai_commerce_agent.commerce import catalog
-from rai_commerce_agent.commerce.importer import import_products
+from rai_commerce_agent.commerce_agent_shop import catalog
+from rai_commerce_agent.commerce_agent_shop.importer import import_products
+from rai_commerce_agent.commerce_agent_tenancy.context import tenant_context
 from rai_commerce_agent.constants import OWNER_FIELD, SETTINGS, SYNC_LOG
 from rai_commerce_agent.platform_api import products as app
-from rai_commerce_agent.tenancy.context import tenant_context
 from rai_commerce_agent.tests.integration.test_tenant_isolation import TENANTS, _make_tenant
 
 CSV_A = (

@@ -9,9 +9,9 @@ Everything created here is removed again in tearDownClass.
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from rai_commerce_agent.commerce_agent_tenancy.context import TenantNotSet, get_tenant, tenant_job
 from rai_commerce_agent.constants import ADMIN_ROLE, SETTINGS, STORE_CONNECTION
 from rai_commerce_agent.seed import run_commerce_seed
-from rai_commerce_agent.tenancy.context import TenantNotSet, get_tenant, tenant_job
 
 TENANTS = {
     "A": {"company": "RAI Leak Test A", "abbr": "RLA", "user": "rai-leak-a@example.com"},

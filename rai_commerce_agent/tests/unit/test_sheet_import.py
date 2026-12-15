@@ -1,4 +1,4 @@
-from rai_commerce_agent.commerce.stores.sheet import SheetAdapter, parse_csv
+from rai_commerce_agent.commerce_agent_shop.stores.sheet import SheetAdapter, parse_csv
 
 GOOD = "item_code,item_name,price,aliases\nSKU1,Blue Shirt,1200,শার্ট|tee\nSKU2,Red Cap,350.50,\n"
 

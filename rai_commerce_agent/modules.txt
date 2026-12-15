@@ -1,5 +1,4 @@
-Tenancy
-Commerce
-Fulfilment
-Platform API
+Commerce Agent Tenancy
+Commerce Agent Shop
+Commerce Agent Fulfilment
 eCommerce Agent

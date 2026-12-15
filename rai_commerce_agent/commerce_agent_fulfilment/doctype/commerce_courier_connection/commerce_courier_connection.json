@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{company}-{courier}",
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "courier",
+  "environment",
+  "api_key",
+  "secret_key",
+  "account_email",
+  "account_password",
+  "webhook_token_hash",
+  "last_checked_at",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "courier",
+   "fieldtype": "Select",
+   "label": "Courier",
+   "options": "redx\nsteadfast",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "label": "Environment",
+   "options": "production\nsandbox",
+   "default": "production"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key / Token",
+   "description": "Never returned by any API."
+  },
+  {
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret Key",
+   "description": "Never returned by any API."
+  },
+  {
+   "fieldname": "account_email",
+   "fieldtype": "Password",
+   "label": "Account Email",
+   "description": "Pathao only. Never returned by any API."
+  },
+  {
+   "fieldname": "account_password",
+   "fieldtype": "Password",
+   "label": "Account Password",
+   "description": "Pathao only. Never returned by any API."
+  },
+  {
+   "fieldname": "webhook_token_hash",
+   "fieldtype": "Data",
+   "label": "Webhook Token Hash",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "last_checked_at",
+   "fieldtype": "Datetime",
+   "label": "Last Checked At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-06 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Commerce Agent Fulfilment",
+ "name": "Commerce Courier Connection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Reckon Vendor Superuser",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Reckon Sales Agent Admin",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "description": "A shop's own read-only courier credentials.",
+ "naming_rule": "Expression"
+}

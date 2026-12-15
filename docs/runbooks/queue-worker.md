@@ -41,14 +41,14 @@ Facts used here (read on the server, 2026-12-03, read-only): Frappe reads custom
 
 4. **Check that it works before switching** (the app is still on the fallback queue, so this is safe):
    ```bash
-   bench --site app.reckon.tech execute rai_commerce_agent.tenancy.queue_health.check
+   bench --site app.reckon.tech execute rai_commerce_agent.commerce_agent_tenancy.queue_health.check
    ```
    It enqueues a heartbeat on the queue the app really uses and waits 30 seconds. While the flag is off the job goes to `long`, so this only proves a worker is alive. To prove the new worker itself, run it once as the vendor with the flag on (step 5) and look for `state: ok` and `ran_within_wait: True`.
 
 5. **Switch the app over:**
    ```bash
    bench --site app.reckon.tech set-config rai_commerce_agent_queue_ready 1 -p
-   bench --site app.reckon.tech execute rai_commerce_agent.tenancy.queue_health.check
+   bench --site app.reckon.tech execute rai_commerce_agent.commerce_agent_tenancy.queue_health.check
    ```
    Expected: `state: ok`, `dedicated_queue: True`, `ran_within_wait: True`. If `ran_within_wait` is `False`, switch back at once:
    ```bash

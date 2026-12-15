@@ -2,11 +2,11 @@ import json
 
 import pytest
 
-from rai_commerce_agent.commerce.stores.http import StoreError
-from rai_commerce_agent.fulfilment.couriers.base import moves_forward
-from rai_commerce_agent.fulfilment.couriers.factory import courier_from_text
-from rai_commerce_agent.fulfilment.couriers.redx import RedXAdapter
-from rai_commerce_agent.fulfilment.couriers.steadfast import SteadfastAdapter
+from rai_commerce_agent.commerce_agent_fulfilment.couriers.base import moves_forward
+from rai_commerce_agent.commerce_agent_fulfilment.couriers.factory import courier_from_text
+from rai_commerce_agent.commerce_agent_fulfilment.couriers.redx import RedXAdapter
+from rai_commerce_agent.commerce_agent_fulfilment.couriers.steadfast import SteadfastAdapter
+from rai_commerce_agent.commerce_agent_shop.stores.http import StoreError
 
 
 def routes(table):
@@ -128,7 +128,7 @@ def test_courier_from_text_is_plain_matching():
 
 
 def test_pathao_issues_a_password_grant_token_then_keeps_the_answer_as_text_only():
-    from rai_commerce_agent.fulfilment.couriers.pathao import PathaoAdapter
+    from rai_commerce_agent.commerce_agent_fulfilment.couriers.pathao import PathaoAdapter
 
     posts, gets = [], []
 
@@ -162,7 +162,7 @@ def test_pathao_issues_a_password_grant_token_then_keeps_the_answer_as_text_only
 
 
 def test_pathao_refused_login_never_echoes_the_password():
-    from rai_commerce_agent.fulfilment.couriers.pathao import PathaoAdapter
+    from rai_commerce_agent.commerce_agent_fulfilment.couriers.pathao import PathaoAdapter
 
     a = PathaoAdapter("cid", "sec", "me@example.com", "PW-SECRET", post_transport=lambda *x: (401, None, {}))
     with pytest.raises(StoreError) as e:
@@ -171,7 +171,7 @@ def test_pathao_refused_login_never_echoes_the_password():
 
 
 def test_redx_parse_payload_is_pure_and_tolerant():
-    from rai_commerce_agent.fulfilment.couriers.redx import parse_payload
+    from rai_commerce_agent.commerce_agent_fulfilment.couriers.redx import parse_payload
 
     (e,) = parse_payload({"tracking_number": 21, "status": "Delivery-In-Progress", "message_en": "out"})
     assert (e.reference, e.status, e.raw_status) == ("21", "out_for_delivery", "Delivery-In-Progress")
@@ -182,7 +182,7 @@ def test_redx_parse_payload_is_pure_and_tolerant():
 
 
 def test_redx_webhook_token_is_hashed_and_url_has_no_extra_data():
-    from rai_commerce_agent.fulfilment import redx_webhook as w
+    from rai_commerce_agent.commerce_agent_fulfilment import redx_webhook as w
 
     token = w.new_token()
     assert len(token) >= 40 and w.new_token() != token

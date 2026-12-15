@@ -10,7 +10,7 @@ from unittest import mock
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from rai_commerce_agent.commerce.importer import import_products
+from rai_commerce_agent.commerce_agent_shop.importer import import_products
 from rai_commerce_agent.constants import SETTINGS, USER_ROLE
 from rai_commerce_agent.platform_api import products
 from rai_commerce_agent.tests.integration.test_tenant_isolation import TENANTS, _make_tenant
@@ -98,7 +98,7 @@ class TestCommerceApi(IntegrationTestCase):
             return []
 
     def _fake_store(self, orders):
-        from rai_commerce_agent.commerce.stores.http import StoreError
+        from rai_commerce_agent.commerce_agent_shop.stores.http import StoreError
 
         class Fake:
             def test_connection(self):
@@ -117,7 +117,7 @@ class TestCommerceApi(IntegrationTestCase):
         return Fake
 
     def test_store_keys_are_tested_first_admin_only_never_returned_and_per_shop(self):
-        from rai_commerce_agent.commerce.stores.base import OrderDTO
+        from rai_commerce_agent.commerce_agent_shop.stores.base import OrderDTO
         from rai_commerce_agent.platform_api import connections, integrations
 
         order = OrderDTO(
@@ -126,7 +126,7 @@ class TestCommerceApi(IntegrationTestCase):
         Fake = self._fake_store([order])
         with (
             mock.patch.object(connections.store_factory, "build", lambda *a, **k: Fake()),
-            mock.patch("rai_commerce_agent.commerce.order_sync.factory.build", lambda *a, **k: Fake()),
+            mock.patch("rai_commerce_agent.commerce_agent_shop.order_sync.factory.build", lambda *a, **k: Fake()),
         ):
             frappe.set_user(STAFF["user"])
             with self.assertRaises(frappe.PermissionError):
@@ -150,8 +150,8 @@ class TestCommerceApi(IntegrationTestCase):
             self.assertEqual(self._visible("Commerce Order Snapshot"), [])
 
     def _snapshot(self, company, number, phone, status, total):
-        from rai_commerce_agent.commerce.order_sync import upsert_snapshot
-        from rai_commerce_agent.commerce.stores.base import OrderDTO
+        from rai_commerce_agent.commerce_agent_shop.order_sync import upsert_snapshot
+        from rai_commerce_agent.commerce_agent_shop.stores.base import OrderDTO
 
         conn = frappe.get_doc(
             {
@@ -168,9 +168,9 @@ class TestCommerceApi(IntegrationTestCase):
         return upsert_snapshot(company, name, OrderDTO(number, number, status, total, "BDT", "X", phone))
 
     def test_courier_keys_parcels_and_status_only_move_forward(self):
-        from rai_commerce_agent.commerce.stores.http import StoreError
-        from rai_commerce_agent.fulfilment import tracking
-        from rai_commerce_agent.fulfilment.couriers.base import CourierEvent, TrackResult
+        from rai_commerce_agent.commerce_agent_fulfilment import tracking
+        from rai_commerce_agent.commerce_agent_fulfilment.couriers.base import CourierEvent, TrackResult
+        from rai_commerce_agent.commerce_agent_shop.stores.http import StoreError
         from rai_commerce_agent.platform_api import connections
 
         class Fake:
@@ -211,7 +211,7 @@ class TestCommerceApi(IntegrationTestCase):
             self.assertEqual(self._visible("Commerce Parcel"), [])
 
     def test_orders_screen_is_per_shop_masks_phones_and_only_admins_refresh(self):
-        from rai_commerce_agent.fulfilment import tracking
+        from rai_commerce_agent.commerce_agent_fulfilment import tracking
         from rai_commerce_agent.platform_api import orders
 
         a_snap = self._snapshot(self.a["company"], "7001", "+8801711000111", "shipped", 10.0)
@@ -242,10 +242,10 @@ class TestCommerceApi(IntegrationTestCase):
     def test_redx_callback_address_is_per_shop_and_events_stay_in_their_shop(self):
         from unittest import mock as _m
 
+        from rai_commerce_agent.commerce_agent_fulfilment import redx_webhook
+        from rai_commerce_agent.commerce_agent_tenancy.scope import insert_as_system
         from rai_commerce_agent.constants import COURIER_CONNECTION, PARCEL
-        from rai_commerce_agent.fulfilment import redx_webhook
         from rai_commerce_agent.platform_api import connections
-        from rai_commerce_agent.tenancy.scope import insert_as_system
 
         for t in (self.a, self.b):
             insert_as_system(

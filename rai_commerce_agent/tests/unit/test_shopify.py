@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from rai_commerce_agent.commerce.stores.http import StoreError
-from rai_commerce_agent.commerce.stores.shopify import ShopifyAdapter
+from rai_commerce_agent.commerce_agent_shop.stores.http import StoreError
+from rai_commerce_agent.commerce_agent_shop.stores.shopify import ShopifyAdapter
 
 
 class Fake:

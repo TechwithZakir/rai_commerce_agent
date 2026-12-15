@@ -2,9 +2,9 @@
 
 import pytest
 
-from rai_commerce_agent.commerce.stores.bigcommerce import BigCommerceAdapter
-from rai_commerce_agent.commerce.stores.http import Client, StoreError
-from rai_commerce_agent.commerce.stores.woocommerce import WooCommerceAdapter
+from rai_commerce_agent.commerce_agent_shop.stores.bigcommerce import BigCommerceAdapter
+from rai_commerce_agent.commerce_agent_shop.stores.http import Client, StoreError
+from rai_commerce_agent.commerce_agent_shop.stores.woocommerce import WooCommerceAdapter
 
 
 class Fake:

@@ -15,7 +15,7 @@ app_include_js = ["/assets/rai_commerce_agent/js/rai_desk.js?v=20261214c"]
 # This app ships code and DocTypes only. Its screens live in the Sales Agent sidebar, in the "Commerce Agent" group.
 code_only_modules = {
     module: ["Reckon Sales Agent"]
-    for module in ("Tenancy", "Commerce", "Fulfilment", "Platform API", "eCommerce Agent")
+    for module in ("Commerce Agent Tenancy", "Commerce Agent Shop", "Commerce Agent Fulfilment", "eCommerce Agent")
 }
 
 # Commerce is an extension of the Reckon Sales Agent: its inbox, channels, AI providers, approvals and roles.
@@ -40,13 +40,13 @@ page_js = {"sales-channels": "public/js/commerce_integrations.js"}
 permission_query_conditions = {doctype: TENANT_QUERY for doctype in TENANT_DOCTYPES}
 has_permission = {doctype: TENANT_PERMISSION for doctype in TENANT_DOCTYPES}
 
-_VALIDATE = "rai_commerce_agent.tenancy.scope.validate_company_document"
+_VALIDATE = "rai_commerce_agent.commerce_agent_tenancy.scope.validate_company_document"
 doc_events = {doctype: {"validate": _VALIDATE} for doctype in TENANT_DOCTYPES}
 
 scheduler_events = {
     "hourly": [
-        "rai_commerce_agent.commerce.order_sync.sync_all",
-        "rai_commerce_agent.fulfilment.tracking.poll_open_parcels",
+        "rai_commerce_agent.commerce_agent_shop.order_sync.sync_all",
+        "rai_commerce_agent.commerce_agent_fulfilment.tracking.poll_open_parcels",
     ],
-    "daily": ["rai_commerce_agent.commerce.sync_log.purge_old"],
+    "daily": ["rai_commerce_agent.commerce_agent_shop.sync_log.purge_old"],
 }

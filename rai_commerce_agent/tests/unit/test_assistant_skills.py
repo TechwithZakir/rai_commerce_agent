@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from rai_commerce_agent import assistant_skills
-from rai_commerce_agent.commerce.phones import digits_tail
+from rai_commerce_agent.commerce_agent_shop.phones import digits_tail
 
 SKILLS = {s.name: s for s in assistant_skills.skills()}
 FORBIDDEN = re.compile(
