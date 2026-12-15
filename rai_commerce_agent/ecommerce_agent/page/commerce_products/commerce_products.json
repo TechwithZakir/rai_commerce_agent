@@ -12,6 +12,15 @@
    "role": "Commerce Agent User"
   },
   {
+   "role": "Reckon Sales Agent Admin"
+  },
+  {
+   "role": "Reckon Sales Agent Manager"
+  },
+  {
+   "role": "Reckon Sales Agent User"
+  },
+  {
    "role": "Reckon Vendor Superuser"
   },
   {
